@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-elevated: var(--elevated);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+
+  --radius-card: 12px;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #08090b;
+  --panel: #0d0f12;
+  --elevated: #12151a;
+  --line: #22262d;
+  --line-strong: #333944;
+  --ink: #e9ecef;
+  --muted: #9aa3ad;
+  --faint: #6b7480;
+  --accent: #9ee8c7;
+  --accent-soft: #163328;
+  --success: #63d6a0;
+  --warning: #e0b877;
+  --danger: #ef7f7f;
+  --info: #8fb8ff;
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  color: var(--ink);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2f37;
+  border: 2px solid var(--bg);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a414c;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  outline-offset: 2px;
+}
+
+/* Restrained dot grid used only on the landing hero. */
+.dot-grid {
+  background-image: radial-gradient(circle at 1px 1px, #20242b 1px, transparent 0);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 65% 60% at 50% 25%, black 20%, transparent 78%);
+}
+
+.panel-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.prose-doc {
+  color: var(--ink);
+  font-size: 0.925rem;
+  line-height: 1.7;
+}
+.prose-doc h1,
+.prose-doc h2,
+.prose-doc h3,
+.prose-doc h4 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  scroll-margin-top: 90px;
+}
+.prose-doc h1 {
+  font-size: 1.5rem;
+  margin: 0 0 1rem;
+}
+.prose-doc h2 {
+  font-size: 1.15rem;
+  margin: 2rem 0 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+}
+.prose-doc h3 {
+  font-size: 1rem;
+  margin: 1.5rem 0 0.5rem;
+}
+.prose-doc p,
+.prose-doc ul,
+.prose-doc ol {
+  color: #c3c9d1;
+  margin: 0.65rem 0;
+}
+.prose-doc ul,
+.prose-doc ol {
+  padding-left: 1.25rem;
+}
+.prose-doc ul {
+  list-style: disc;
+}
+.prose-doc ol {
+  list-style: decimal;
+}
+.prose-doc li {
+  margin: 0.25rem 0;
+}
+.prose-doc a {
+  color: var(--accent);
+}
+.prose-doc code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  background: var(--elevated);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+.prose-doc pre {
+  background: #0a0c0f;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  margin: 0.8rem 0;
+}
+.prose-doc pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 0.8rem;
+}
+.prose-doc table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.84rem;
+  display: block;
+  overflow-x: auto;
+}
+.prose-doc th,
+.prose-doc td {
+  border: 1px solid var(--line);
+  padding: 0.5rem 0.65rem;
+  text-align: left;
+  vertical-align: top;
+}
+.prose-doc th {
+  background: var(--elevated);
+  font-weight: 600;
+  color: var(--ink);
+}
+.prose-doc blockquote {
+  border-left: 2px solid var(--line-strong);
+  padding-left: 1rem;
+  color: var(--muted);
+  margin: 1rem 0;
+}
+.prose-doc hr {
+  border-color: var(--line);
+  margin: 1.5rem 0;
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Abstract studio composition">
+  <rect width="640" height="480" fill="#e9e3d6"/>
+  <circle cx="430" cy="170" r="120" fill="#1f6f5c"/>
+  <rect x="80" y="250" width="240" height="140" rx="20" fill="#0b1220"/>
+  <path d="M100 280h200M100 310h160M100 340h180" stroke="#dceee8" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="170" cy="160" r="46" fill="#c8a56b"/>
+</svg>

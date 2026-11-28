@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact — Northwind Studio</title>
+  <meta name="description" content="Start a project with Northwind Studio." />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="Northwind Studio logo" width="32" height="32" /><span>Northwind Studio</span></a>
+    <nav class="primary-nav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/blog/">Journal</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </header>
+  <main>
+    <section class="page-intro narrow">
+      <p class="eyebrow">Contact</p>
+      <h1>Tell us what you are building.</h1>
+      <p class="lede">We reply within two working days. No newsletters, no automated sequences.</p>
+    </section>
+    <section class="section narrow">
+      <form class="contact-form" action="/contact.html" method="post">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="Your name" required />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@company.com" required />
+        </div>
+        <div class="field">
+          <label for="budget">Budget</label>
+          <select id="budget" name="budget">
+            <option>Under £20k</option>
+            <option>£20k – £50k</option>
+            <option>Over £50k</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Project outline</label>
+          <textarea id="message" name="message" rows="5" placeholder="A little context about the work"></textarea></textarea>
+        </div>
+        <button class="button button-primary" type="submit">Send enquiry</button>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>© 2026 Northwind Studio.</p>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/about.html">About</a></nav>
+  </footer>
+</body>
+</html>

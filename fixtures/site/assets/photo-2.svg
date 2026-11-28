@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Product strategy illustration">
+  <rect width="320" height="200" fill="#dceee8"/>
+  <rect x="28" y="34" width="120" height="14" rx="7" fill="#1f6f5c"/>
+  <rect x="28" y="62" width="210" height="10" rx="5" fill="#9dbfb5"/>
+  <rect x="28" y="82" width="180" height="10" rx="5" fill="#9dbfb5"/>
+  <circle cx="250" cy="140" r="34" fill="#0b1220"/>
+  <path d="M236 140h28M250 126v28" stroke="#dceee8" stroke-width="6" stroke-linecap="round"/>
+</svg>

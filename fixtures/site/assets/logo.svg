@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Northwind Studio mark">
+  <rect width="64" height="64" rx="14" fill="#0b1220"/>
+  <path d="M16 46V18h7l18 21V18h7v28h-7L23 25v21z" fill="#dceee8"/>
+  <circle cx="48" cy="20" r="4" fill="#1f6f5c"/>
+</svg>
