@@ -184,4 +184,14 @@ CREATE TABLE IF NOT EXISTS app_settings (
 );
 `,
   },
+  {
+    version: 2,
+    name: "0001_ip_expiry",
+    sql: `
+ALTER TABLE projects ADD COLUMN client_ip TEXT;
+ALTER TABLE projects ADD COLUMN expires_at INTEGER;
+CREATE INDEX IF NOT EXISTS idx_projects_ip ON projects (client_ip);
+CREATE INDEX IF NOT EXISTS idx_projects_expires ON projects (expires_at);
+`,
+  },
 ];

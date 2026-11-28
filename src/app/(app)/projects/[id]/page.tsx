@@ -80,6 +80,19 @@ export default function ProjectOverviewPage() {
 
   const counts = project.counts;
 
+  async function extendExpiry(minutes: 5 | 10) {
+    try {
+      await apiRequest(`/api/projects/${projectId}/extend`, {
+        method: "POST",
+        body: JSON.stringify({ minutes }),
+      });
+      toast.success(`Extended by ${minutes} minutes`);
+      router.refresh();
+    } catch (err) {
+      toast.error(errorMessage(err));
+    }
+  }
+
   async function deleteProject() {
     setDeleting(true);
     try {
@@ -96,6 +109,26 @@ export default function ProjectOverviewPage() {
 
   return (
     <div className="space-y-6">
+      {project.expiresAt ? (
+        <Card className="border-line-strong bg-elevated/60">
+          <CardContent className="flex flex-wrap items-center justify-between gap-3 py-3">
+            <div className="text-[13px] text-muted">
+              Auto-deletes at <span className="font-mono text-ink">{new Date(project.expiresAt).toLocaleTimeString()}</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Button size="sm" variant="outline" onClick={() => extendExpiry(5)}>
+                +5 min
+              </Button>
+              <Button size="sm" variant="outline" onClick={() => extendExpiry(10)}>
+                +10 min
+              </Button>
+              <Button size="sm" variant="destructive" onClick={deleteProject} disabled={deleting}>
+                Delete now
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      ) : null}
       <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {STAT_LINKS.map((item) => {
           const Icon = item.icon;

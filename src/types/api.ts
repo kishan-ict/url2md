@@ -40,6 +40,7 @@ export interface ProjectSummary {
   aiModel: string | null;
   createdAt: string | null;
   updatedAt: string | null;
+  expiresAt?: string | null;
   settings: CrawlOptions;
   job: AnalysisJobSummary | null;
   counts: ProjectCounts;

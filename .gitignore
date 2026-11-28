@@ -18,3 +18,13 @@ next-env.d.ts
 *.tsbuildinfo
 reverse-api-engineer/
 PUSH_CHECKLIST.md
+
+# OpenNext
+.open-next
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+
+!.env.example

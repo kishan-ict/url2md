@@ -155,15 +155,34 @@ export function serializeProject(project: ProjectRow, job: AnalysisJobRow | unde
     aiModel: project.aiModel,
     createdAt: project.createdAt?.toISOString() ?? null,
     updatedAt: project.updatedAt?.toISOString() ?? null,
+    expiresAt: project.expiresAt?.toISOString() ?? null,
     settings: project.settingsJson,
     job: job ? serializeJob(job) : null,
     counts,
   };
 }
 
-export function listProjects(): ProjectSummary[] {
+export async function cleanupExpiredProjects(): Promise<number> {
   const db = getDb();
-  const projects = db.select().from(projectsTable).orderBy(desc(projectsTable.updatedAt)).all();
+  const now = Date.now();
+  const all = db.select().from(projectsTable).all();
+  let removed = 0;
+  for (const p of all) {
+    if (p.expiresAt && p.expiresAt.getTime() <= now) {
+      db.delete(projectsTable).where(eq(projectsTable.id, p.id)).run();
+      await removeProjectDir(p.id).catch(() => undefined);
+      removed += 1;
+    }
+  }
+  return removed;
+}
+
+export function listProjects(clientIp?: string): ProjectSummary[] {
+  void cleanupExpiredProjects().catch(() => undefined);
+  const db = getDb();
+  const projects = clientIp
+    ? db.select().from(projectsTable).where(eq(projectsTable.clientIp, clientIp)).orderBy(desc(projectsTable.updatedAt)).all()
+    : db.select().from(projectsTable).orderBy(desc(projectsTable.updatedAt)).all();
   const jobs = latestJobsByProject();
   return projects.map((project) => serializeProject(project, jobs.get(project.id), getProjectCounts(project.id)));
 }
@@ -184,6 +203,7 @@ export interface CreateProjectInput {
   url: string;
   name?: string;
   options?: unknown;
+  clientIp?: string;
 }
 
 export async function createProject(input: CreateProjectInput): Promise<{ project: ProjectSummary; jobId: string }> {
@@ -219,6 +239,7 @@ export async function createProject(input: CreateProjectInput): Promise<{ projec
       status: "queued",
       settingsJson: options,
       aiStatus: "not-requested",
+      clientIp: input.clientIp ?? null,
     })
     .run();
 
@@ -252,6 +273,20 @@ export async function deleteProject(projectId: string): Promise<void> {
   const db = getDb();
   db.delete(projectsTable).where(eq(projectsTable.id, projectId)).run();
   await removeProjectDir(projectId);
+}
+
+export function extendProjectExpiry(projectId: string, minutes: 5 | 10): ProjectSummary {
+  const project = getProjectRow(projectId);
+  const base = project.expiresAt && project.expiresAt.getTime() > Date.now()
+    ? project.expiresAt.getTime()
+    : Date.now();
+  const nextExpiry = new Date(base + minutes * 60 * 1000);
+  getDb()
+    .update(projectsTable)
+    .set({ expiresAt: nextExpiry, updatedAt: new Date() })
+    .where(eq(projectsTable.id, projectId))
+    .run();
+  return getProjectSummary(projectId);
 }
 
 export function renameProject(projectId: string, name: string): ProjectSummary {

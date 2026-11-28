@@ -695,6 +695,11 @@ export async function runAnalysis(jobId: string, control: JobControl): Promise<v
       error: null,
     });
     setProjectStatus(project.id, "completed");
+    getDb()
+      .update(projectsTable)
+      .set({ expiresAt: new Date(Date.now() + 30 * 60 * 1000), updatedAt: new Date() })
+      .where(eq(projectsTable.id, project.id))
+      .run();
     logJobEvent(
       job.id,
       "success",

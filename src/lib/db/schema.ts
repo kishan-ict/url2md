@@ -29,6 +29,8 @@ export const projects = sqliteTable(
     aiSummary: text("ai_summary"),
     aiModel: text("ai_model"),
     aiAt: integer("ai_at", { mode: "timestamp_ms" }),
+    clientIp: text("client_ip"),
+    expiresAt: integer("expires_at", { mode: "timestamp_ms" }),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },
